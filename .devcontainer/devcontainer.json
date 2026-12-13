@@ -1,0 +1,29 @@
+{
+  "name": "pt-practica",
+  "dockerComposeFile": "../compose.yaml",
+  "service": "devcontainer",
+  "workspaceFolder": "/workspace",
+  "shutdownAction": "stopCompose",
+  "runServices": [
+    "devcontainer",
+    "server-personas",
+    "server-movimientos",
+    "postgres-personas",
+    "postgres-movimientos"
+  ],
+  "forwardPorts": [8080, 8081, 5434, 5435],
+  "portsAttributes": {
+    "8080": { "label": "Clientes personas" },
+    "8081": { "label": "Clientes movimientos" }
+  },
+  "remoteUser": "wsanchez",
+  "updateRemoteUserUID": true,
+  "customizations": {
+    "vscode": {
+      "extensions": ["vscjava.vscode-java-pack", "vscjava.vscode-spring-initializr", "vmware.vscode-boot-dev-pack", "ms-ossdata.vscode-pgsql"],
+      "settings": {
+        "java.autobuild.enabled": true
+      }
+    }
+  }
+}
