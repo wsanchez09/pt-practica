@@ -1,0 +1,9 @@
+services:
+  postgres:
+    image: 'postgres:latest'
+    environment:
+      - 'POSTGRES_DB=clientes-personas'
+      - 'POSTGRES_PASSWORD=devsu-test'
+      - 'POSTGRES_USER=devsu-test'
+    ports:
+      - '5432:5432'
