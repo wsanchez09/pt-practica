@@ -1,6 +1,9 @@
-package com.devsu.ms_clientes_personas.domain.model;
+package com.devsu.ms_clientes_personas.domain.entity;
 
-public class Persona {
+import jakarta.persistence.Entity;
+
+@Entity
+public class PersonaEntity {
     
     private long id;
     private String nombre;

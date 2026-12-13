@@ -1,10 +1,11 @@
-package com.devsu.ms_clientes_personas.domain.model;
+package com.devsu.ms_clientes_personas.domain.entity;
 
-public class Cliente {
+public class ClienteEntity {
+    
     private long clienteId;
     private String contrasena;
     private boolean estado;
-    private Persona persona;
+    private PersonaEntity persona;
 
     //Metodos Getters and Setters
     public long getClienteId() {
@@ -25,10 +26,10 @@ public class Cliente {
     public void setEstado(boolean estado) {
         this.estado = estado;
     }
-    public Persona getPersona() {
+    public PersonaEntity getPersona() {
         return persona;
     }
-    public void setPersona(Persona persona) {
+    public void setPersona(PersonaEntity persona) {
         this.persona = persona;
     }
     
