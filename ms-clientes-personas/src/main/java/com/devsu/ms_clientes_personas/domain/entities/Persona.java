@@ -12,11 +12,11 @@ public class Persona {
     private String direccion;
     private String telefono;
 
-    //Declaracion de los Constructor
     public Persona() {
     }
 
-    public Persona(long id, String nombre, char genero, String identificacion, String direccion, String telefono, Integer edad) {
+    public Persona(Long id, String nombre, char genero, String identificacion,
+            String direccion, String telefono, Integer edad) {
         this.id = id;
         this.nombre = nombre;
         this.genero = genero;
@@ -26,13 +26,11 @@ public class Persona {
         this.edad = edad;
     }
 
-    //Metodo Getters y Setters
-
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -52,7 +50,13 @@ public class Persona {
         this.genero = genero;
     }
 
-    
+    public Integer getEdad() {
+        return edad;
+    }
+
+    public void setEdad(Integer edad) {
+        this.edad = edad;
+    }
 
     public String getIdentificacion() {
         return identificacion;
@@ -77,15 +81,4 @@ public class Persona {
     public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
-
-    public Integer getEdad() {
-        return edad;
-    }
-
-    public void setEdad(Integer edad) {
-        this.edad = edad;
-    }
-
-    
-        
 }
