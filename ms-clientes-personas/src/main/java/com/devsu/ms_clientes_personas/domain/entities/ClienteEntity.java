@@ -1,4 +1,4 @@
-package com.devsu.ms_clientes_personas.domain.entity;
+package com.devsu.ms_clientes_personas.domain.entities;
 
 public class ClienteEntity {
     
