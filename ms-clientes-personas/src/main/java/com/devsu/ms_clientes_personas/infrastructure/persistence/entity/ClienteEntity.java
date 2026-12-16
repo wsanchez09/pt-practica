@@ -11,7 +11,7 @@ import jakarta.persistence.Table;
 public class ClienteEntity extends PersonaEntity{
 
     @Column(name= "cliente_id", nullable = false, unique = true)
-    private String clienteId;
+    private Long clienteId;
 
     @Column(nullable = false)
     private String contrasena;
@@ -19,11 +19,11 @@ public class ClienteEntity extends PersonaEntity{
     @Column(nullable = false)
     private boolean estado;
 
-    public String getClienteId() {
+    public Long getClienteId() {
         return clienteId;
     }
 
-    public void setClienteId(String clienteId) {
+    public void setClienteId(Long clienteId) {
         this.clienteId = clienteId;
     }
 
