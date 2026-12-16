@@ -52,7 +52,7 @@ public class ClienteRepositoryAdapter implements ClienteRepositoryPort{
     }
 
     @Override
-    public boolean existsByClienteId(String clienteId){
+    public boolean existsByClienteId(Long clienteId){
         return jpaRepository.existsByClienteId(clienteId);
     }
 }

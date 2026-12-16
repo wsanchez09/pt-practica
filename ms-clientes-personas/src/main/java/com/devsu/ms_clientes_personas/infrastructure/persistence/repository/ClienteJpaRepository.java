@@ -10,5 +10,5 @@ public interface ClienteJpaRepository extends JpaRepository<ClienteEntity, Long>
 
     boolean existsByIdentificacion(String identificacion);
 
-    boolean existsByClienteId(String clienteId);
+    boolean existsByClienteId(Long clienteId);
 }

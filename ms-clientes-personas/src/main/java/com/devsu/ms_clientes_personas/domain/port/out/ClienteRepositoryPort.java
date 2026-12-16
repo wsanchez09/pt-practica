@@ -12,6 +12,6 @@ public interface ClienteRepositoryPort {
     List<Cliente> findAll();
     void deleteById(Long id);
     boolean existByIdentificacion(String identificacion);
-    boolean existsByClienteId(String clienteId);
+    boolean existsByClienteId(Long clienteId);
     
 }
