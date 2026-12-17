@@ -14,8 +14,12 @@ import org.springframework.web.bind.annotation.RestController;
 import com.devsu.ms_clientes_movimientos.application.dto.EstadoCuentaReporteResponse;
 import com.devsu.ms_clientes_movimientos.application.service.ReporteService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
 @RequestMapping("/reportes")
+@Tag(name = "Reportes", description = "Reportes de estado de cuenta")
 public class ReporteController {
 
     private final ReporteService reporteService;
@@ -25,6 +29,8 @@ public class ReporteController {
     }
 
     @GetMapping
+    @Operation(summary = "Generar estado de cuenta",
+            description = "Filtra por cliente y por rango de fechas en formato yyyy-MM-dd.")
     public ResponseEntity<List<EstadoCuentaReporteResponse>> estadoCuenta(
             @RequestParam(name = "clienteId", required = false) Long clienteId,
             @RequestParam(name = "cliente", required = false) Long cliente,

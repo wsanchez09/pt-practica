@@ -1,0 +1,7 @@
+.git
+**/target
+**/.idea
+**/.vscode
+.opencode
+**/*.iml
+core.*

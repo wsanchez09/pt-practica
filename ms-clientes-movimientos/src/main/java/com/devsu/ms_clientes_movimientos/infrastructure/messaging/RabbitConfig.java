@@ -3,12 +3,14 @@ package com.devsu.ms_clientes_movimientos.infrastructure.messaging;
 import java.util.Map;
 
 import org.springframework.amqp.core.Queue;
-import org.springframework.amqp.support.converter.DefaultJackson2JavaTypeMapper;
-import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
+import org.springframework.amqp.support.converter.DefaultJacksonJavaTypeMapper;
+import org.springframework.amqp.support.converter.JacksonJsonMessageConverter;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
+@ConditionalOnProperty(name = "app.rabbit.enabled", havingValue = "true", matchIfMissing = true)
 public class RabbitConfig {
 
     public static final String CLIENTES_QUEUE = "clientes.events";
@@ -19,9 +21,9 @@ public class RabbitConfig {
     }
 
     @Bean
-    public Jackson2JsonMessageConverter jackson2JsonMessageConverter() {
-        Jackson2JsonMessageConverter converter = new Jackson2JsonMessageConverter();
-        DefaultJackson2JavaTypeMapper typeMapper = new DefaultJackson2JavaTypeMapper();
+    public JacksonJsonMessageConverter jacksonJsonMessageConverter() {
+        JacksonJsonMessageConverter converter = new JacksonJsonMessageConverter();
+        DefaultJacksonJavaTypeMapper typeMapper = new DefaultJacksonJavaTypeMapper();
         typeMapper.setTrustedPackages("com.devsu.ms_clientes_personas.infrastructure.messaging",
                 "com.devsu.ms_clientes_movimientos.infrastructure.messaging");
         typeMapper.setIdClassMapping(Map.of(
