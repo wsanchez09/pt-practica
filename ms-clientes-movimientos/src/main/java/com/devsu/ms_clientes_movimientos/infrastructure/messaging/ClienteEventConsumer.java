@@ -3,12 +3,14 @@ package com.devsu.ms_clientes_movimientos.infrastructure.messaging;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import com.devsu.ms_clientes_movimientos.infrastructure.persistence.entity.ClienteReplicaEntity;
 import com.devsu.ms_clientes_movimientos.infrastructure.persistence.repository.ClienteReplicaJpaRepository;
 
 @Component
+@ConditionalOnProperty(name = "app.rabbit.enabled", havingValue = "true", matchIfMissing = true)
 public class ClienteEventConsumer {
 
     private static final Logger log = LoggerFactory.getLogger(ClienteEventConsumer.class);

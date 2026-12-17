@@ -12,6 +12,8 @@ import com.devsu.ms_clientes_personas.domain.exception.ClienteNotFoundException;
 import com.devsu.ms_clientes_personas.domain.port.out.ClienteRepositoryPort;
 import com.devsu.ms_clientes_personas.infrastructure.messaging.ClienteEventPublisher;
 
+import org.springframework.beans.factory.annotation.Autowired;
+
 import java.util.List;
 
 @Service
@@ -23,7 +25,7 @@ public class ClienteService {
 
     // Constructor
     public ClienteService(ClienteRepositoryPort clienteRepositoryPort, ClienteDtoMapper mapper,
-            ClienteEventPublisher clienteEventPublisher) {
+            @Autowired(required = false) ClienteEventPublisher clienteEventPublisher) {
         this.clienteRepositoryPort = clienteRepositoryPort;
         this.mapper = mapper;
         this.clienteEventPublisher = clienteEventPublisher;
@@ -49,7 +51,9 @@ public class ClienteService {
 
         Cliente cliente = mapper.toDomain(request);
         Cliente saved = clienteRepositoryPort.save(cliente);
-        clienteEventPublisher.publishClienteEvent(saved, "CREATED");
+        if (clienteEventPublisher != null) {
+            clienteEventPublisher.publishClienteEvent(saved, "CREATED");
+        }
 
         return mapper.tResponse(saved);
 
@@ -97,7 +101,9 @@ public class ClienteService {
         existente.setEstado(request.estado());
 
         Cliente actualizado = clienteRepositoryPort.save(existente);
-        clienteEventPublisher.publishClienteEvent(actualizado, "UPDATED");
+        if (clienteEventPublisher != null) {
+            clienteEventPublisher.publishClienteEvent(actualizado, "UPDATED");
+        }
         return mapper.tResponse(actualizado);
     }
 
