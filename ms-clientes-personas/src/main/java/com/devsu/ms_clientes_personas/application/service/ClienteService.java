@@ -10,6 +10,7 @@ import com.devsu.ms_clientes_personas.domain.entities.Cliente;
 import com.devsu.ms_clientes_personas.domain.exception.ClienteDuplicadoException;
 import com.devsu.ms_clientes_personas.domain.exception.ClienteNotFoundException;
 import com.devsu.ms_clientes_personas.domain.port.out.ClienteRepositoryPort;
+import com.devsu.ms_clientes_personas.infrastructure.messaging.ClienteEventPublisher;
 
 import java.util.List;
 
@@ -18,11 +19,14 @@ public class ClienteService {
 
     private final ClienteRepositoryPort clienteRepositoryPort; // Este va a depender del PUERTO
     private final ClienteDtoMapper mapper;
+    private final ClienteEventPublisher clienteEventPublisher;
 
     // Constructor
-    public ClienteService(ClienteRepositoryPort clienteRepositoryPort, ClienteDtoMapper mapper) {
+    public ClienteService(ClienteRepositoryPort clienteRepositoryPort, ClienteDtoMapper mapper,
+            ClienteEventPublisher clienteEventPublisher) {
         this.clienteRepositoryPort = clienteRepositoryPort;
         this.mapper = mapper;
+        this.clienteEventPublisher = clienteEventPublisher;
     }
 
     // Haremos un Transaccional de nuestros Cliente Response
@@ -45,6 +49,7 @@ public class ClienteService {
 
         Cliente cliente = mapper.toDomain(request);
         Cliente saved = clienteRepositoryPort.save(cliente);
+        clienteEventPublisher.publishClienteEvent(saved, "CREATED");
 
         return mapper.tResponse(saved);
 
@@ -92,6 +97,7 @@ public class ClienteService {
         existente.setEstado(request.estado());
 
         Cliente actualizado = clienteRepositoryPort.save(existente);
+        clienteEventPublisher.publishClienteEvent(actualizado, "UPDATED");
         return mapper.tResponse(actualizado);
     }
 
