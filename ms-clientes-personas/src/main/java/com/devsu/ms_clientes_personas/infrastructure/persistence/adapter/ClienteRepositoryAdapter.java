@@ -28,7 +28,7 @@ public class ClienteRepositoryAdapter implements ClienteRepositoryPort{
     public Cliente save(Cliente cliente){
         ClienteEntity entity = mapper.toEntity(cliente);
         ClienteEntity saved = jpaRepository.save(entity);
-        return mapper.toDomain(entity);
+        return mapper.toDomain(saved);
     }
 
     @Override

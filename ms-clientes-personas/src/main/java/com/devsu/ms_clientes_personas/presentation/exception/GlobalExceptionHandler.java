@@ -11,8 +11,6 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import com.devsu.ms_clientes_personas.domain.exception.ClienteDuplicadoException;
 import com.devsu.ms_clientes_personas.domain.exception.ClienteNotFoundException;
 
-import io.micrometer.core.ipc.http.HttpSender.Response;
-
 import java.time.Instant;
 
 @RestControllerAdvice
