@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -62,8 +63,10 @@ public class ReporteService {
         }
 
         reporte.sort(Comparator
-                .comparing(EstadoCuentaReporteResponse::fecha, Comparator.nullsLast(Comparator.naturalOrder()))
-                .thenComparing(EstadoCuentaReporteResponse::numeroCuenta, Comparator.nullsLast(Comparator.naturalOrder())));
+                .comparing((@NonNull EstadoCuentaReporteResponse response) -> response.fecha(),
+                        Comparator.nullsLast(Comparator.naturalOrder()))
+                .thenComparing((@NonNull EstadoCuentaReporteResponse response) -> response.numeroCuenta(),
+                        Comparator.nullsLast(Comparator.naturalOrder())));
         return reporte;
     }
 }
