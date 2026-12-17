@@ -48,7 +48,7 @@ public class MovimientoService {
         movimiento.setSaldo(nuevoSaldo); 
 
         Movimiento guardado = movimientoRepositoryPort.save(movimiento);
-        return mapper.toResponse(movimiento);
+        return mapper.toResponse(guardado);
     }
 
     @Transactional(readOnly = true)
