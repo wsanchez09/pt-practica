@@ -5,8 +5,8 @@
 Abre el repositorio en VS Code y selecciona **Reopen in Container**. El entorno
 inicia los dos microservicios y sus bases PostgreSQL:
 
-- Clientes-personas: http://localhost:8080
-- Clientes-movimientos: http://localhost:8081
+- Clientes-personas: http://localhost:8080/api (ej. `GET /api/clientes`)
+- Clientes-movimientos: http://localhost:8081/api (ej. `GET /api/cuentas`, `GET /api/movimientos`)
 - PostgreSQL de personas: `localhost:5434`
 - PostgreSQL de movimientos: `localhost:5435`
 

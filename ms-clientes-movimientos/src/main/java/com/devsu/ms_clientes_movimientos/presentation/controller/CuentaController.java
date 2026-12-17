@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 
 
 @RestController
-@RequestMapping("/cuenta")
+@RequestMapping("/cuentas")
 public class CuentaController {
 
     private final CuentaService cuentaService;

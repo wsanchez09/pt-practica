@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 
 
 @RestController
-@RequestMapping("/movimiento")
+@RequestMapping("/movimientos")
 public class MovimientoController {
 
     private final MovimientoService movimientoService;
