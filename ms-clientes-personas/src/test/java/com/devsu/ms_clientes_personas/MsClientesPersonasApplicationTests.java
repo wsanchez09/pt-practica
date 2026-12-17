@@ -36,6 +36,32 @@ class MsClientesPersonasApplicationTests {
 		assertTrue(swaggerUi.body().contains("swagger-ui"));
 	}
 
+	@Test
+	void crearClienteAceptaClienteIdYEstadoNoNulos() throws Exception {
+		String body = """
+				{
+				  "nombre": "Jose Lema",
+				  "genero": "M",
+				  "edad": 30,
+				  "identificacion": "0102030401",
+				  "direccion": "Otavalo sn y principal",
+				  "telefono": "098254785",
+				  "clienteId": 1,
+				  "contrasena": "1234",
+				  "estado": true
+				}
+				""";
+		HttpRequest request = HttpRequest.newBuilder()
+				.uri(URI.create("http://localhost:" + port + "/api/clientes"))
+				.header("Content-Type", "application/json")
+				.POST(HttpRequest.BodyPublishers.ofString(body))
+				.build();
+		HttpResponse<String> response = HttpClient.newHttpClient()
+				.send(request, HttpResponse.BodyHandlers.ofString());
+
+		assertEquals(201, response.statusCode());
+	}
+
 	private HttpResponse<String> get(String path) throws Exception {
 		HttpRequest request = HttpRequest.newBuilder()
 				.uri(URI.create("http://localhost:" + port + path))

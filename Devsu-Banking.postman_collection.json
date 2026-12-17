@@ -135,7 +135,6 @@
             "body": { "mode": "raw", "raw": "{\n  \"numeroCuenta\": \"585545\",\n  \"tipoCuenta\": \"Corriente\",\n  \"saldoInicial\": 1000,\n  \"estado\": true,\n  \"clienteId\": 1\n}" },
             "url": { "raw": "{{baseUrlMovimientos}}/cuentas/5", "host": ["{{baseUrlMovimientos}}"], "path": ["cuentas", "5"] } }
           }
-        }
       ]
     },
     {
