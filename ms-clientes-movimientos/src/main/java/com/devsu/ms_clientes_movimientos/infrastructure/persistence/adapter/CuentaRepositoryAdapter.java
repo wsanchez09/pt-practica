@@ -41,6 +41,11 @@ public class CuentaRepositoryAdapter implements CuentaRepositoryPort {
     }
 
     @Override
+    public List<Cuenta> findByClienteId(Long clienteId) {
+        return jpaRepository.findByClienteId(clienteId).stream().map(mapper::toDomain).toList();
+    }
+
+    @Override
     public boolean  existsByNumeroCuenta(String numeroCuenta) {
         return jpaRepository.existsByNumeroCuenta(numeroCuenta);
     }

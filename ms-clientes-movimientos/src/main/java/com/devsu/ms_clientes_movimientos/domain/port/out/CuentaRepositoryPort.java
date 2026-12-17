@@ -10,6 +10,7 @@ public interface CuentaRepositoryPort {
     Cuenta save(Cuenta cuenta);
     Optional<Cuenta> findById(Long id);
     List<Cuenta> findAll();
+    List<Cuenta> findByClienteId(Long clienteId);
     boolean existsByNumeroCuenta(String numeroCuenta);
 
 }

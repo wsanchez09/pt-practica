@@ -48,5 +48,13 @@ public class MovimientoRepositoryAdapter implements MovimientoRepositoryPort {
         return movimientoJpaRepository.findAll().stream().map(mapper::toDomain).toList();
     }
 
+    @Override
+    public List<Movimiento> findByCuentaIdAndFechaBetween(Long cuentaId, java.time.LocalDate fechaInicio, java.time.LocalDate fechaFin) {
+        return movimientoJpaRepository.findByCuenta_IdAndFechaBetween(cuentaId, fechaInicio, fechaFin)
+                .stream()
+                .map(mapper::toDomain)
+                .toList();
+    }
+
     
 }

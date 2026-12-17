@@ -3,7 +3,9 @@ package com.devsu.ms_clientes_personas.application.mapper;
 import com.devsu.ms_clientes_personas.application.dto.ClienteRequest;
 import com.devsu.ms_clientes_personas.application.dto.ClienteResponse;
 import com.devsu.ms_clientes_personas.domain.entities.Cliente;
+import org.springframework.stereotype.Component;
 
+@Component
 public class ClienteDtoMapper {
 
     public Cliente toDomain(ClienteRequest request){
