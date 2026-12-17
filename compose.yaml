@@ -31,8 +31,8 @@ services:
       SPRING_DEVTOOLS_RESTART_ENABLED: "true"
       SPRING_RABBITMQ_HOST: rabbitmq
       SPRING_RABBITMQ_PORT: "5672"
-      SPRING_RABBITMQ_USERNAME: guest
-      SPRING_RABBITMQ_PASSWORD: guest
+      SPRING_RABBITMQ_USERNAME: devsu-test
+      SPRING_RABBITMQ_PASSWORD: devsu-test
     depends_on:
       postgres-personas:
         condition: service_healthy
@@ -67,8 +67,8 @@ services:
       SPRING_DEVTOOLS_RESTART_ENABLED: "true"
       SPRING_RABBITMQ_HOST: rabbitmq
       SPRING_RABBITMQ_PORT: "5672"
-      SPRING_RABBITMQ_USERNAME: guest
-      SPRING_RABBITMQ_PASSWORD: guest
+      SPRING_RABBITMQ_USERNAME: devsu-test
+      SPRING_RABBITMQ_PASSWORD: devsu-test
     depends_on:
       postgres-movimientos:
         condition: service_healthy
@@ -109,6 +109,9 @@ services:
 
   rabbitmq:
     image: rabbitmq:3-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: devsu-test
+      RABBITMQ_DEFAULT_PASS: devsu-test
     ports:
       - "5672:5672"
       - "15672:15672"
