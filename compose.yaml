@@ -32,6 +32,12 @@ services:
     depends_on:
       postgres-personas:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:8080/customers/v1/api/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
 
   server-movimientos:
     build:
